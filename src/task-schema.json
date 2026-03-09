@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BackgroundTask",
+  "type": "object",
+  "required": ["task_type", "payload", "max_attempts"],
+  "properties": {
+    "task_type": {
+      "type": "string",
+      "enum": ["email_report", "webhook_fanout"]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "max_attempts": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    }
+  }
+}

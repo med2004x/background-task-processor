@@ -1,0 +1,10 @@
+sequenceDiagram
+    Client->>FastAPI: POST /tasks
+    FastAPI->>APIMiddleware: Validate X-API-Key
+    APIMiddleware->>TaskService: Persist task metadata
+    TaskService->>Redis: HSET task:<id>
+    TaskService->>Redis: RPUSH tasks:pending
+    WorkerLoop->>Redis: LPOP tasks:pending
+    WorkerLoop->>TaskHandler: Execute handler
+    TaskHandler->>Redis: HSET completed result
+    WorkerLoop-->>Client: Status available via GET /tasks/{id}

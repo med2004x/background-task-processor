@@ -1,0 +1,10 @@
+graph TD
+    Client --> FastAPI
+    FastAPI --> APIMiddleware
+    APIMiddleware --> TaskService
+    TaskService --> RedisHashes[(task:* hashes)]
+    TaskService --> PendingQueue[(tasks:pending)]
+    TaskService --> ScheduledQueue[(tasks:scheduled)]
+    TaskService --> DeadQueue[(tasks:dead)]
+    TaskService --> WorkerLoop
+    TaskService --> CleanupLoop

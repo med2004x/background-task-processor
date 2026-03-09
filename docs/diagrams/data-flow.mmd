@@ -1,0 +1,9 @@
+flowchart LR
+    TaskCreate --> Validate
+    Validate --> StoreMetadata
+    StoreMetadata --> PendingQueue
+    PendingQueue --> ExecuteHandler
+    ExecuteHandler --> Completed
+    ExecuteHandler --> RetrySchedule
+    RetrySchedule --> PendingQueue
+    ExecuteHandler --> DeadLetter
