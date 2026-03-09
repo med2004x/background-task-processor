@@ -90,3 +90,13 @@ async def test_failed_task_moves_to_dead_letter(client: AsyncClient) -> None:
 async def test_api_key_is_required(client: AsyncClient) -> None:
     response = await client.get("/tasks")
     assert response.status_code == 401
+
+
+@pytest.mark.asyncio
+async def test_healthz_reports_queue_counts(client: AsyncClient) -> None:
+    response = await client.get("/healthz")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["service"] == "background-task-processor"
+    assert payload["status"] == "ok"
+    assert {"pending_count", "scheduled_count", "dead_count"} <= payload.keys()
